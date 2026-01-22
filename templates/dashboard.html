@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spending Dashboard</title>
+</head>
+<body>
+    <h2>Total Monthly Spend: ₹{{ total }}</h2>
+    <h3>Today's Spend: ₹{{ daily }}</h3>
+
+    {% if alert %}
+        <p style="color:red;"><strong>{{ alert }}</strong></p>
+    {% endif %}
+
+    <a href="/add">Add Transaction</a>
+
+    <h3>Recent Transactions</h3>
+    <ul>
+        {% for t in transactions %}
+            <li>₹{{ t.amount }} - {{ t.category }} ({{ t.date }})</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
